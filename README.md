@@ -82,15 +82,6 @@ Open-Meteo is used without an API key for this project. Check its current terms 
 
 Use the CSV and JSON links on the Weather History page. Exports include all saved records and their summary fields; the full daily weather payload is included in JSON.
 
-## Before submitting
-
-- Replace `[Your Name]` in `templates/base.html` and `templates/index.html`.
-- Confirm the PM Accelerator description/link against the company's current LinkedIn page and adjust the wording if needed.
-- Test both current weather and historical search using a location with available historical data.
-- Record a 1–2 minute demo showing current weather, creating a historical search, viewing/editing/deleting a record and downloading an export.
-- Set the GitHub repository public for evaluation (or invite the addresses listed in the assessment).
-- Do not commit `weather.db`, `.env` or secret keys.
-
 ## Suggested demo flow
 
 1. Search Toronto on the Today page and point out live conditions and the five-day outlook.
