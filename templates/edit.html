@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Edit record · SkyScope{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('detail', record_id=record.id) }}">Record #{{ record.id }}</a> / Edit</div>
+<div class="page-heading"><p class="eyebrow">UPDATE DATABASE RECORD</p><h1>Edit <em>search.</em></h1><p>Changing the location or dates fetches fresh historical weather and replaces the saved values.</p></div>
+<section class="panel form-panel"><form method="post" class="history-form edit-form">
+<div class="field wide"><label for="location">Location</label><input id="location" name="location" value="{{ record.location_name }}" required minlength="2" maxlength="120"></div>
+<div class="field"><label for="start_date">Start date</label><input type="date" id="start_date" name="start_date" value="{{ record.start_date }}" max="{{ today }}" required></div>
+<div class="field"><label for="end_date">End date</label><input type="date" id="end_date" name="end_date" value="{{ record.end_date }}" max="{{ today }}" required></div>
+<div class="field action-field"><label>&nbsp;</label><button class="btn primary" type="submit">Save changes ↗</button></div>
+</form><p class="form-note">The updated location is verified with geocoding before the database is changed.</p></section>
+{% endblock %}

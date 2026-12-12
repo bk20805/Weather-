@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Error · SkyScope{% endblock %}{% block content %}<div class="page-heading"><p class="eyebrow">ERROR {{ code }}</p><h1>Well, this is <em>unexpected.</em></h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('index') }}">Back to home</a></div>{% endblock %}

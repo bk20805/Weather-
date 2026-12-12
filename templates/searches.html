@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Weather history · SkyScope{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR WEATHER ARCHIVE</p><h1>Historical <em>weather.</em></h1><p>Search a location and date range. Your results are saved in the database for later.</p></div>
+<section class="panel form-panel">
+  <form method="post" class="history-form">
+    <div class="field wide"><label for="location">Location</label><input id="location" name="location" placeholder="e.g. Toronto, Ontario" required minlength="2" maxlength="120"></div>
+    <div class="field"><label for="start_date">Start date</label><input type="date" id="start_date" name="start_date" max="{{ today }}" required></div>
+    <div class="field"><label for="end_date">End date</label><input type="date" id="end_date" name="end_date" max="{{ today }}" required></div>
+    <div class="field action-field"><label>&nbsp;</label><button class="btn primary" type="submit">Search & save ↗</button></div>
+  </form>
+  <p class="form-note">Historical data is available from 1940. Choose a range of up to 366 days that ends before today.</p>
+</section>
+<section class="records-section">
+  <div class="panel-title"><div><p class="eyebrow">DATABASE · CRUD</p><h2>Saved searches <span class="count">{{ records|length }}</span></h2></div><div class="export-actions" id="exports"><a class="btn subtle" href="{{ url_for('export', fmt='csv') }}">↓ CSV</a><a class="btn subtle" href="{{ url_for('export', fmt='json') }}">↓ JSON</a></div></div>
+  <div class="table-wrap"><table><thead><tr><th>LOCATION</th><th>DATE RANGE</th><th>AVERAGE</th><th>LOW / HIGH</th><th>CREATED</th><th></th></tr></thead><tbody>
+  {% for r in records %}<tr><td><a class="table-location" href="{{ url_for('detail', record_id=r.id) }}">{{ r.location_name }}</a><small>{{ r.country }}</small></td><td>{{ r.start_date }}<small>to {{ r.end_date }}</small></td><td class="temp-cell">{{ r.average_temp if r.average_temp is not none else '—' }}°C</td><td>{{ r.min_temp if r.min_temp is not none else '—' }}° / {{ r.max_temp if r.max_temp is not none else '—' }}°</td><td>{{ r.created_at[:10] }}</td><td><a class="icon-link" title="View" href="{{ url_for('detail', record_id=r.id) }}">↗</a></td></tr>
+  {% else %}<tr><td colspan="6" class="empty-cell">No saved searches yet. Run your first historical search above.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
