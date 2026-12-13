@@ -48,7 +48,6 @@ A weather exploration app built with Flask, SQLite and the Open-Meteo APIs. It d
    ```bash
    python app.py
    ```
-6. Open http://127.0.0.1:5000
 
 The SQLite database (`weather.db`) is created automatically on first run.
 
