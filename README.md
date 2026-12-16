@@ -21,36 +21,6 @@ A weather exploration app built with Flask, SQLite and the Open-Meteo APIs. It d
 - Open-Meteo Geocoding API, Forecast API and Historical Weather API
 - OpenStreetMap and YouTube search links
 - HTML, CSS and Jinja templates
-
-## Run locally
-
-1. Install Python 3.10 or newer.
-2. Clone this repository and open its directory.
-3. Create and activate a virtual environment:
-
-   **Windows**
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
-
-   **macOS/Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Start the application:
-   ```bash
-   python app.py
-   ```
-
-The SQLite database (`weather.db`) is created automatically on first run.
-
 ## Database design
 
 `weather_searches` stores the resolved location name, country, coordinates, requested date range, aggregate temperature metrics, complete daily weather payload as JSON, and timestamps.
@@ -67,25 +37,8 @@ The SQLite database (`weather.db`) is created automatically on first run.
 - External API calls have a 12-second timeout and handle connection, HTTP and malformed-response errors.
 - SQL statements use parameterized queries.
 
-## API integrations
-
-- [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api)
-- [Open-Meteo Forecast](https://open-meteo.com/en/docs)
-- [Open-Meteo Historical Weather](https://open-meteo.com/en/docs/historical-weather-api)
-- OpenStreetMap map link generated from the geocoded coordinates.
-- YouTube location-video search link generated from the selected place.
-
-Open-Meteo is used without an API key for this project. Check its current terms and attribution requirements before public deployment.
-
 ## Export
 
 Use the CSV and JSON links on the Weather History page. Exports include all saved records and their summary fields; the full daily weather payload is included in JSON.
 
-## Suggested demo flow
-
-1. Search Toronto on the Today page and point out live conditions and the five-day outlook.
-2. Open Weather History and create a historical search for a past date range.
-3. Open the saved record and show the daily breakdown.
-4. Edit the record, then demonstrate deletion on a test record.
-5. Download CSV and JSON exports.
-6. Briefly show `app.py`, the SQLite schema and the API helper/error handling.
+#
